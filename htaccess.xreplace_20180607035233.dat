@@ -1,0 +1,14 @@
+suPHP_ConfigPath /home/gunice13/gunice.jp/xserver_php/
+AddHandler x-httpd-php5.3 .php .phps
+
+DirectoryIndex index.php index.html index.htm index.cgi
+
+Redirect permanent /index.html http://gunice.jp/
+Redirect permanent /index.htm http://gunice.jp/
+Redirect permanent /index.cgi http://gunice.jp/
+order deny,allow
+
+RewriteEngine on
+
+RewriteCond %{HTTP_HOST} ^www\.gunice\.jp
+RewriteRule (.*) http://gunice.jp/$1 [R=301,L]

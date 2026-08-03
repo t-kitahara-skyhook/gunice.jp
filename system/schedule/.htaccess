@@ -1,0 +1,3 @@
+<Files ~ "\.(php|txt)$">
+	deny from all 
+</Files>

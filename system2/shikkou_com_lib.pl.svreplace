@@ -1,0 +1,137 @@
+#! /usr/bin/perl
+
+use utf8;
+binmode(STDOUT, ":utf8");
+
+
+
+sub complete_write {
+
+open(LIST, "< system2/shikkou_list.dat") or die("ERROR\n");
+flock(LIST, 1);
+@slist = <LIST>;
+flock(LIST, 8);
+close(LIST);
+
+$cc=0;
+foreach $i(@slist){
+ $i =~ tr/+/ /;
+ $i =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack('H2', $1)/eg;	# uri escape されたものを元に戻して (4.b)
+ utf8::decode($i);
+ @val_list = split(/<>/, $i);
+ if($val_list[0] == $attend_id)
+   {
+   $val_list[7]++;
+    $slist[$cc]="$val_list[0]<>$val_list[1]<>$val_list[2]<>$val_list[3]<>$val_list[4]<>$val_list[5]<>$val_list[6]<>$val_list[7]<>\n";
+   }
+ $cc++;
+}
+
+
+open(OUT, "> system2/shikkou_list.dat") or die("Error\n");
+foreach $i(@slist){
+  print OUT $i;
+ }
+close(OUT);
+
+}
+
+sub complete_send{
+
+	#メールのタイトルを入力
+		$title1 = "船舶免許受講申込（自動返信メール）";
+		$title2 = "船舶免許受講申込（通知メール）";
+
+		$border = "--------------------------------------------------------\n";
+		$header1 = $border.$title1."\n".$border."\n";
+		$header2 = $border.$title2."\n".$border."\n※申込者に下記のメールを送信しました。\n\n▼------------------------▼---------------------------▼\n\n";
+		$header_common = "受講申し込みありがとうございます。\n\n";
+		$header_common .= "ご質問事項などがある場合は、\n";
+		$header_common .= "内容によりお時間がかかる場合がございます。\n";
+		$header_common .= "ご返信・ご連絡は順次行っております。予めご了承ください。\n\n";
+		$header_common .= "なお、二週間経っても返信・連絡がない場合は\n";
+		$header_common .= "何らかの原因により届いていない可能性がございます。\n";
+		$header_common .= "お手数ですが、再度お申し込みいただくか、下記までお問い合わせください。\n\n";
+		$header_common .= "愛知県船舶免許グーニース（担当 杉浦）\n";
+		$header_common .= "携帯番号：090-7432-4607\n";
+		$header_common .= "E-mail : info\@gunice.jp\n\n";
+		$header_common .= "========================================================\n";
+		$header_common .= "送信内容\n";
+		$header_common .= "========================================================\n\n";
+
+	#フッター
+		$footer = "\n\n".$border;
+		$footer .= "愛知県船舶免許グーニース事務局\n";
+		$footer .= "TEL・FAX：052-381-9762\n";
+		$footer .= "携帯番号：090-7432-4607（担当 杉浦）\n";
+		$footer .= "E-mail : info\@gunice.jp\n".$border;
+
+
+		#本文
+			$mess = $header_common;
+			$mess .= "■会場：$attend_place\n";
+			$mess .= "■コース：更新・失効再交付講習\n";
+			$mess .= "■お名前：$name\n";
+			$mess .= "■ふりがな：$kana\n";
+			$mess .= "■年齢：${age}歳\n";
+			$mess .= "■性別：$sex\n";
+			$mess .= "■郵便番号：$zip1-$zip2\n";
+			$mess .= "■住所：${state}${address1}${address2}\n";
+			$mess .= "■連絡先電話番号：${tel1}-${tel2}-${tel3}\n";
+			$mess .= "■メールアドレス：$mail\n";
+			$mess .= "■現在所有する免許の種類：$licence\n";
+			$mess .= "■申込受講日：$attend_day\n";
+			$mess .= "■備考その他お問い合わせ：$comment\n";
+			$mess .= $footer;
+
+
+}
+
+sub sendm{
+
+$sendmail = '/usr/sbin/sendmail';
+
+$from = '愛知県船舶免許グーニース<info@gunice.jp>';
+
+# 汚染チェック
+
+$from    =~ s/\r|\n//g;
+$to      =~ s/\r|\n//g;
+$subject =~ s/\r|\n//g;
+
+$from = jcode($from)->mime_encode;
+$subject = jcode($subject)->mime_encode;
+$to = jcode($to)->mime_encode;
+$message = Jcode::convert( $message , "jis" , "utf8");
+
+
+open(MAIL,"| $sendmail -t -i");
+
+ print MAIL "From: $from\n";
+ print MAIL "To: $to\n";
+ print MAIL "Subject: $subject\n";
+ print MAIL "Content-Transfer-Encoding: 7bit\n";
+ print MAIL "Content-type: text/plain;charset=\"ISO-2022-JP\"\n\n";
+ print MAIL "$message";
+
+close MAIL;
+
+}
+
+sub complete {
+
+print "<div id=\"complete\">";
+print "<p><strong>受講申し込みありがとうございます。</strong></p>";
+print "<p>ご質問事項などがある場合は、内容によりはお時間がかかる場合がございます。<br />";
+print "ご返信・ご連絡は順次行っております。予めご了承ください。</p>";
+print "<p>なお、二週間経っても返信・連絡がない場合は何らかの原因により届いていない可能性がございます。<br />";
+print "お手数ですが、再度お申し込みいただくか、下記までお問い合わせください。</p>";
+print "<p>愛知県船舶免許グーニース（担当 杉浦）<br />";
+print "携帯番号：<strong>090-7432-4607</strong><br />";
+print "E-mail : <strong>info\@gunice.jp</strong></p>";
+print "</div><!-- END #complate -->";
+
+}
+
+
+1;

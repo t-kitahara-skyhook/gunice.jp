@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0023)http://gunice.jp/admin/ -->
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	
+	<meta http-equiv="Content-Script-Type" content="Javascript">
+	<meta http-equiv="Content-Style-Type" content="text/css">
+	<title>教習日程管理</title>
+	<link rel="stylesheet" href="./教習日程管理_files/admin.css">
+	<script type="text/javascript">
+		function val_check(val,flg){
+			var form = document.forms["update_" + val];
+			if(flg == 1){
+				if(window.confirm("選択された1件を削除します。\nよろしいでしょうか？") == true){
+					var input = document.createElement("input");
+					input.setAttribute("type","hidden");
+					input.setAttribute("name","case_flg");
+					input.setAttribute("value","delete");
+					form.appendChild(input);
+					form.submit();
+					return true
+				}else{
+					return false;
+				}
+			}else{
+				form.submit();
+				return true;
+			}
+		}
+	</script>
+<style id="style-1-cropbar-clipper">/* Copyright 2014 Evernote Corporation. All rights reserved. */
+.en-markup-crop-options {
+    top: 18px !important;
+    left: 50% !important;
+    margin-left: -100px !important;
+    width: 200px !important;
+    border: 2px rgba(255,255,255,.38) solid !important;
+    border-radius: 4px !important;
+}
+
+.en-markup-crop-options div div:first-of-type {
+    margin-left: 0px !important;
+}
+</style>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.css" />
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1/themes/redmond/jquery-ui.css" >
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
+
+
+<script>
+  $(function() {
+    $("#datepicker").datepicker();
+	$("#datepicker_2").datepicker();
+  });
+  
+ 
+ jQuery(function($){
+    $.datepicker.regional['ja'] = {
+        closeText: '閉じる',
+        prevText: '<前',
+        nextText: '次>',
+        currentText: '今日',
+        monthNames: ['1月','2月','3月','4月','5月','6月',
+        '7月','8月','9月','10月','11月','12月'],
+        monthNamesShort: ['1月','2月','3月','4月','5月','6月',
+        '7月','8月','9月','10月','11月','12月'],
+        dayNames: ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'],
+        dayNamesShort: ['日','月','火','水','木','金','土'],
+        dayNamesMin: ['日','月','火','水','木','金','土'],
+        weekHeader: '週',
+        dateFormat: 'yy年mm月dd日',
+        firstDay: 0,
+        isRTL: false,
+        showMonthAfterYear: true,
+        yearSuffix: '年'};
+    $.datepicker.setDefaults($.datepicker.regional['ja']);
+}); 
+  
+</script>
+<script>
+$(function() {
+	
+	
+	
+
+	$("select[name=license]").change(function(){
+		var lic_val = document.new_form.license.value;
+		
+		lic_html="<select name='class_type'>";
+		
+		if(lic_val == 0)
+			{lic_html +="<option value='0'>学科講習</option>";
+			}
+		else if(lic_val == 1)
+			{lic_html +="<option value='0'>学科講習</option><option value='1'>実技講習</option>";
+			}
+		else if(lic_val == 2)
+			{lic_html +="<option value='0'>学科講習</option><option value='1'>実技講習</option>";
+			}
+		else if(lic_val == 3)
+			{lic_html +="<option value='0'>学科講習</option><option value='1'>実技講習</option>";
+			}
+		else if(lic_val == 4)
+			{lic_html +="<option value='0'>学科講習</option><option value='1'>実技講習</option>";
+			}
+		else if(lic_val == 5)
+			{lic_html +="<option value='0'>学科講習</option><option value='1'>学科・実技講習</option>";
+			}
+
+		lic_html　+="</select>";
+		$("#course_html").html(lic_html);
+	});
+
+
+	$("input[name=date1]").change(function(){
+		var date1 = $("input[name=date1]").val();
+		var date1_year = date1.substring(0, 4);
+		var date1_month = date1.substring(5, 7);
+		var date1_day = date1.substring(8, 10);
+		
+		dateObj=new Date(date1_year+"-"+date1_month+"-"+date1_day);
+		dateObj.setDate(dateObj.getDate()  - 2);
+		var yea = dateObj.getFullYear();
+		var mon = dateObj.getMonth() + 1;
+		var day = dateObj.getDate();
+		$("input[name=date2]").val(yea+"年"+mon+"月"+day+"日");
+	});
+
+	var button_area_val="";
+	$(".form_button_inline").on('click' , function(){
+		var v_button_val = $(this).val();
+		
+		if(button_area_val == v_button_val){
+			$(".form_button_inline").css("background","");
+			$(this).css("background","");
+			button_area_val="";
+			console.log(button_area_val);
+		}else{
+			$(".form_button_inline").css("background","");
+			$(this).css("background","#ffffff");
+			button_area_val=v_button_val;
+			console.log(button_area_val);
+		}
+	});
+
+
+
+});
+
+
+
+</script>
+
+</head>
+<body>
+	<div id="header">
+		<h1>教習日程管理 ver2.0</h1>
+		<a href="http://gunice.jp/login/?st=logout">ログアウト</a>
+	</div><!-- END header -->
+	<div id="main">
+		<div id="att"></div>
+		<div id="forms">
+			<p><span class="req">エラー表示スペース</span></p>
+						<form id="search" action="http://gunice.jp/admin/?" method="post">
+				<input type="hidden" name="case" value="search">
+				<h2>修正・変更</h2>
+				<p>
+					検索条件を選んで検索し、<br>
+					下記に表示される検索結果から修正・変更をしてください。
+				</p>
+				<dl>
+					<dt>コース</dt>
+					<dd>
+						<select name="license">
+							<option value="">選択してください</option>
+														<option value="0" selected="selected">1級小型船舶免許　ステップアップ学科2日間コース</option>
+														<option value="1">特殊小型船舶免許（水上オートバイ）２日間コース</option>
+														<option value="2">１級小型船舶免許コース　学科３日間実技１日４日間コース</option>
+														<option value="3">１級小型船舶免許コース　２日間コース</option>
+														<option value="4">２級小型船舶免許コース　学科３日間実技１日４日間コース</option>
+														<option value="5">２級小型船舶免許コース　２日間コース</option>
+													</select>
+					</dd>
+                    					<dt>会場</dt>
+					<dd>
+						<select name="place">
+							<option value="">選択してください</option>
+                            							<option value="0">すべての会場</option>
+														<option value="1">西浦会場</option>
+														<option value="2">名古屋会場</option>
+														<option value="3">常滑会場</option>
+														<option value="4">木曽川マリーナ会場</option>
+														<option value="5">岐阜県美濃加茂会場</option>
+													</select>
+					</dd>
+					<dt>表示年月（基準：学科教習）</dt>
+					<dd>
+						<select name="year">
+							<option value="">----</option>
+														<option value="2013">2013</option>
+														<option value="2014">2014</option>
+														<option value="2015">2015</option>
+														<option value="2016">2016</option>
+														<option value="2017" selected="selected">2017</option>
+														<option value="2018">2018</option>
+														<option value="2019">2019</option>
+														<option value="2020">2020</option>
+														<option value="2021">2021</option>
+														<option value="2022">2022</option>
+														<option value="2023">2023</option>
+														<option value="2024">2024</option>
+														<option value="2025">2025</option>
+														<option value="2026">2026</option>
+														<option value="2027">2027</option>
+														<option value="2028">2028</option>
+														<option value="2029">2029</option>
+														<option value="2030">2030</option>
+														<option value="2031">2031</option>
+														<option value="2032">2032</option>
+														<option value="2033">2033</option>
+														<option value="2034">2034</option>
+														<option value="2035">2035</option>
+														<option value="2036">2036</option>
+														<option value="2037">2037</option>
+														<option value="2038">2038</option>
+														<option value="2039">2039</option>
+														<option value="2040">2040</option>
+														<option value="2041">2041</option>
+														<option value="2042">2042</option>
+														<option value="2043">2043</option>
+														<option value="2044">2044</option>
+														<option value="2045">2045</option>
+														<option value="2046">2046</option>
+														<option value="2047">2047</option>
+														<option value="2048">2048</option>
+														<option value="2049">2049</option>
+														<option value="2050">2050</option>
+													</select>&nbsp;年<select name="month">
+							<option value="">--</option>
+														<option value="1">1</option>
+														<option value="2">2</option>
+														<option value="3">3</option>
+														<option value="4">4</option>
+														<option value="5">5</option>
+														<option value="6">6</option>
+														<option value="7" selected="selected">7</option>
+														<option value="8">8</option>
+														<option value="9">9</option>
+														<option value="10">10</option>
+														<option value="11">11</option>
+														<option value="12">12</option>
+													</select>月
+					</dd>
+				</dl>
+				<a><input type="submit" value="検索"></a>
+			</form>
+            
+            
+			<form id="new" name="new_form"action="http://gunice.jp/admin/?" method="post">
+				<input type="hidden" name="case" value="new">
+				<h3>新規登録</h3>
+				<p><span class="req">※</span>は必須項目です。</p>
+				<table id="new_form_table">
+					<tbody>
+                    <tr>
+						<th>コース&nbsp;<span class="req">※</span></th>
+						<td>
+							<select name="license">
+								<option value="">選択してください</option>
+																<option value="0">1級小型船舶免許　ステップアップ学科2日間コース</option>
+																<option value="1">特殊小型船舶免許（水上オートバイ）２日間コース</option>
+																<option value="2">１級小型船舶免許コース　学科３日間実技１日４日間コース</option>
+																<option value="3">１級小型船舶免許コース　２日間コース</option>
+																<option value="4">２級小型船舶免許コース　学科３日間実技１日４日間コース</option>
+																<option value="5">２級小型船舶免許コース　２日間コース</option>
+															</select>
+						</td>
+					</tr>                  
+                    	<tr>                    
+						<th>会場&nbsp;<span class="req">※</span></th>
+						<td class="new_area">
+                            	<input type="button" name="" value="西浦会場" class="form_button_inline" />
+                                <input type="button" name="" value="名古屋会場" class="form_button_inline"/>
+                                <input type="button" name="" value="常滑会場" class="form_button_inline"/>
+                                <input type="button" name="" value="木曽川マリーナ会場" class="form_button_inline"/>
+                                <input type="button" name="" value="岐阜県美濃加茂会場" class="form_button_inline"/>
+						</td>
+					</tr>
+					
+                    <tr>
+                    	<th>実施内容&nbsp;<span class="req">※</span></th>
+                        <td id="course_html">
+ 
+                        </td>
+                    </tr>
+                    
+					<tr>
+						<th>実施日&nbsp;<span class="req">※</span></th>
+						<td>
+							<input type="text" id="datepicker" name="date1"class="form_text_date"/>
+                        </td>
+					</tr>
+					<tr>
+						<th>実施時間&nbsp;<span class="req">※</span></th>
+						<td>
+							<select name="p_hs">
+																<option value="">--</option>
+																<option value="0">0</option>
+																<option value="1">1</option>
+																<option value="2">2</option>
+																<option value="3">3</option>
+																<option value="4">4</option>
+																<option value="5">5</option>
+																<option value="6">6</option>
+																<option value="7">7</option>
+																<option value="8">8</option>
+																<option value="9">9</option>
+																<option value="10">10</option>
+																<option value="11">11</option>
+																<option value="12">12</option>
+																<option value="13">13</option>
+																<option value="14">14</option>
+																<option value="15">15</option>
+																<option value="16">16</option>
+																<option value="17">17</option>
+																<option value="18">18</option>
+																<option value="19">19</option>
+																<option value="20">20</option>
+																<option value="21">21</option>
+																<option value="22">22</option>
+																<option value="23">23</option>
+															</select>&nbsp;：&nbsp;<select name="p_ms">
+																<option value="">--</option>
+																<option value="0">00</option>
+																<option value="10">10</option>
+																<option value="20">20</option>
+																<option value="30">30</option>
+																<option value="40">40</option>
+																<option value="50">50</option>
+															</select>&nbsp;～&nbsp;<select name="p_he">
+																<option value="">--</option>
+																<option value="0">0</option>
+																<option value="1">1</option>
+																<option value="2">2</option>
+																<option value="3">3</option>
+																<option value="4">4</option>
+																<option value="5">5</option>
+																<option value="6">6</option>
+																<option value="7">7</option>
+																<option value="8">8</option>
+																<option value="9">9</option>
+																<option value="10">10</option>
+																<option value="11">11</option>
+																<option value="12">12</option>
+																<option value="13">13</option>
+																<option value="14">14</option>
+																<option value="15">15</option>
+																<option value="16">16</option>
+																<option value="17">17</option>
+																<option value="18">18</option>
+																<option value="19">19</option>
+																<option value="20">20</option>
+																<option value="21">21</option>
+																<option value="22">22</option>
+																<option value="23">23</option>
+															</select>&nbsp;：&nbsp;<select name="p_me">
+																<option value="">--</option>
+																<option value="0">00</option>
+																<option value="10">10</option>
+																<option value="20">20</option>
+																<option value="30">30</option>
+																<option value="40">40</option>
+																<option value="50">50</option>
+															</select>
+                        </td>
+					</tr>
+                    <tr>
+						<th>申込上限人数&nbsp;<span class="req">※</span></th>
+						<td><input class="s" type="text" name="re_max" value="" />人</td>
+					</tr>
+                    <tr>
+						<th>締切日&nbsp;<span class="req">※</span></th>
+						<td>
+							<input type="text" id="datepicker_2" name="date2" class="form_text_date"/>
+                        </td>
+					</tr>
+				</tbody></table>
+				<a><input type="submit" value="新規登録"></a>
+			</form>
+			<div class="c_both"><hr></div>
+		</div><!-- END #forms -->
+		<div id="result">
+					</div><!-- END #result -->
+	</div><!-- END #main -->
+
+
+</body></html>

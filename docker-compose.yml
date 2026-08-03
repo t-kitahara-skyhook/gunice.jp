@@ -1,0 +1,59 @@
+services:
+  web:
+    build: ./docker/php
+    container_name: gunice_legacy_web
+    ports:
+      - "8090:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - gunice_legacy_net
+
+  db:
+    image: mysql:5.7
+    platform: linux/amd64
+    container_name: gunice_legacy_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: skyhookworks_gunice
+    volumes:
+      - ../skyhookworks_gunice.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - gunice_legacy_net
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: gunice_legacy_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: password
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8091:80"
+    depends_on:
+      - db
+    networks:
+      - gunice_legacy_net
+
+networks:
+  gunice_legacy_net:
+    driver: bridge
+
+volumes:
+  db_data:

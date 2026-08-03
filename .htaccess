@@ -1,0 +1,8 @@
+AddDefaultCharset UTF-8
+AddType "text/html; charset=UTF-8" .html .php
+
+DirectoryIndex index.php index.html index.htm index.cgi
+Redirect permanent /index.html http://gunice.jp/
+Redirect permanent /index.htm http://gunice.jp/
+Redirect permanent /index.cgi http://gunice.jp/
+order deny,allow

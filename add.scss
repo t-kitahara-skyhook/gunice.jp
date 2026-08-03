@@ -1,0 +1,119 @@
+.add_box {
+
+    &,
+    & * {
+        box-sizing: border-box;
+        font-size: 16px;
+
+        img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+        }
+    }
+}
+
+.add_box {
+    border-spacing: 1ex solid red;
+    display: block;
+    margin: 0px auto;
+    width: 95vw;
+    max-width: 735px;
+    overflow: hidden;
+
+    em {
+        font-style: normal;
+        font-size: 1em;
+        font-weight: bold;
+    }
+
+    .fz14 {
+        font-size: 14px !important;
+
+        & * {
+            font-size: 14px !important;
+        }
+    }
+
+    .fz18 {
+        display: block;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 1em 0;
+    }
+
+    .c-red {
+        color: red;
+    }
+
+    ul,
+    li {
+        list-style-type: disc;
+        font-size: 14px;
+        line-height: 1.4em;
+        padding-left: 1em;
+    }
+
+    .abouttable .price {
+        //display: block !important;
+
+        @media screen and (max-width: 480px) {
+            display: block !important;
+        }
+    }
+
+    td.title {
+        background-color: #c6ebf8 !important;
+    }
+
+
+
+}
+
+
+.abouttable {
+    .title {
+        background-color: #c6ebf8 !important;
+    }
+}
+
+.kakuyasu_schedule {
+
+    * {
+        margin: 0.8em 0;
+    }
+
+    table {
+        // margin: 1em 0;
+    }
+}
+
+.tranferdate_attention {
+    display: block;
+    margin-top: 1em;
+    padding: 0.5em;
+    border: 1px solid red;
+
+
+    strong {
+        display: block;
+        text-align: center;
+        color: red;
+        font-weight: bold;
+        font-size: 1.25em;
+    }
+}
+
+.index_kakuyasu {
+    display: block;
+    margin: 0px auto;
+    max-width: 90vw;
+    margin-bottom: 1em;
+    padding: 1em 0;
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+}

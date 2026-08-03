@@ -1,0 +1,5 @@
+
+AuthUserFile "/home/gunice13/gunice.jp/htpasswd/test2/.htpasswd"
+AuthName "Member Site"
+AuthType BASIC
+require valid-user

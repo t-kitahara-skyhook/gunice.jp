@@ -1,0 +1,5 @@
+AddDefaultCharset UTF-8
+AddType "text/html; charset=UTF-8" .html .php
+
+DirectoryIndex index.php index.html index.htm index.cgi
+order deny,allow
